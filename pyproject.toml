@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=80", "mypy[mypyc]>=1.18.2"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "exc-error"
+version = "0.1.0"
+description = "Example package for custom exceptions"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[dependency-groups]
+dev = [
+    "mypy[mypyc]>=1.18.2",
+    "pytest>=8.4.2",
+    "ruff>=0.14.1",
+]
+
+[tool.ruff]
+lint.extend-select = [
+    "I"  # isort
+]
+
+[tool.mypy]
+files = [
+    "src/exc_error",
+    "tests",
+]
+strict = true

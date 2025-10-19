@@ -1,0 +1,1 @@
+An example demonstrating how custom exceptions compiled with mypyc are not thrown.
